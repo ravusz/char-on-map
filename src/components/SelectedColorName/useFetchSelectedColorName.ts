@@ -25,6 +25,7 @@ export const useFetchSelectedColorName = () => {
       const response: ColorApiResponse = await (await fetch(`${BASE_URL}?hex=${selectedColor.replace(/^#/, "")}`)).json()
 
       setData(response.name.value)
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
       setError("Failed to fetch color name")
     } finally {
