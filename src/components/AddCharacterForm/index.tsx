@@ -1,6 +1,7 @@
 import { useCharacterContext } from '../../contexts/CharacterContext/useCharacterContext'
 import styles from './AddCharacterForm.module.css'
 import { InputField } from '../InputField'
+import { SelectedColorName } from '../SelectedColorName'
 
 export const AddCharacterForm = () => {
   const { name, color, actions: { setCharacterName, setCharacterColor } } = useCharacterContext()
@@ -15,13 +16,17 @@ export const AddCharacterForm = () => {
         value={name}
         onChange={({ target }) => setCharacterName(target.value)}
       />
-      <InputField
-        id="character-color"
-        label="Select character color"
-        type='color'
-        value={color}
-        onChange={({ target }) => setCharacterColor(target.value)}
-      />
+      <div className={styles.colorField}>
+        <InputField
+          id="character-color"
+          label="Select character color"
+          type='color'
+          value={color}
+          onChange={({ target }) => setCharacterColor(target.value)}
+        />
+        <SelectedColorName />
+      </div>
+
     </form>
   );
 }
