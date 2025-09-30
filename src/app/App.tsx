@@ -1,6 +1,6 @@
-import { AddCharacterForm } from './components/AddCharacterForm'
-import { CharacterProvider } from './contexts/CharacterContext'
-import { Map } from './components/Map'
+import { AddCharacterForm } from '../components/AddCharacterForm'
+import { CharacterProvider } from '../contexts/CharacterContext'
+import { Map } from '../components/Map'
 import styles from './App.module.css'
 
 function App() {

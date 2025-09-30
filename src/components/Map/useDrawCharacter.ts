@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState } from "react";
 import { useCharacterContext } from '../../contexts/CharacterContext/useCharacterContext';
-import { DIRECTION_KEYS } from '../../constants';
+import { DIRECTION_KEYS } from '../../lib/constants';
 import type { DirectionKey } from '../../types';
 
 export const useDrawCharacter = () => {

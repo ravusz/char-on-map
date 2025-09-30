@@ -1,7 +1,7 @@
 import { createContext, useReducer } from 'react'
-import { DIRECTION_KEYS } from '../../constants'
+import { DIRECTION_KEYS } from '../../lib/constants'
 
-import type { DirectionKey } from '../../types'
+import type { DirectionKey } from '../../lib/types'
 
 const ACTIONS = {
   SET_CHARACTER_NAME: "SET_CHARACTER_NAME",
