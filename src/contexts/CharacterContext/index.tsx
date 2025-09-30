@@ -30,8 +30,8 @@ const initialState: State = {
   name: '',
   color: '',
   position: {
-    x: 0,
-    y: 0
+    x: CHARACTER_SIZE.width,
+    y: CHARACTER_SIZE.height
   }
 }
 
