@@ -1,25 +1,53 @@
 import { createContext, useReducer } from 'react'
+import { DIRECTION_KEYS } from '../../constants'
+
+import type { DirectionKey } from '../../types'
 
 const ACTIONS = {
   SET_CHARACTER_NAME: "SET_CHARACTER_NAME",
   SET_CHARACTER_COLOR: "SET_CHARACTER_COLOR",
+  SET_CHARACTER_POSITION_BY_KEY: "SET_CHARACTER_POSITION_BY_KEY",
 } as const;
+
+type CharacterPosition = { x: number, y: number }
 
 interface State {
   name: string
-  color: string
+  color: string,
+  position: CharacterPosition
 }
 
 type CharacterReducerActions = {
   type: typeof ACTIONS.SET_CHARACTER_NAME, payload: { name: string }
 } | {
   type: typeof ACTIONS.SET_CHARACTER_COLOR, payload: { color: string }
+} | {
+  type: typeof ACTIONS.SET_CHARACTER_POSITION_BY_KEY, payload: { key: DirectionKey }
 }
 
 const initialState: State = {
   name: '',
-  color: ''
+  color: '',
+  position: {
+    x: 0,
+    y: 0
+  }
 }
+
+const getNewPosition = (key: string, position: CharacterPosition) => {
+  switch (key) {
+    case DIRECTION_KEYS.ARROW_UP:
+      return { ...position, y: Math.max(position.y - 5, 0) };
+    case DIRECTION_KEYS.ARROW_DOWN:
+      return { ...position, y: Math.min(position.y + 5, 150) };
+    case DIRECTION_KEYS.ARROW_LEFT:
+      return { ...position, x: Math.max(position.x - 5, 0) };
+    case DIRECTION_KEYS.ARROW_RIGHT:
+      return { ...position, x: Math.min(position.x + 5, 350) };
+    default:
+      return position;
+  }
+};
 
 const characterReducer = (
   state: State,
@@ -44,6 +72,15 @@ const characterReducer = (
       }
     }
 
+    case ACTIONS.SET_CHARACTER_POSITION_BY_KEY: {
+      const { key } = action.payload
+
+      return {
+        ...state,
+        position: getNewPosition(key, state.position)
+      }
+    }
+
     default:
       return state
   }
@@ -52,9 +89,11 @@ const characterReducer = (
 const CharacterContext = createContext<{
   name: string,
   color: string,
+  position: CharacterPosition,
   actions: {
     setCharacterName: (value: string) => void
     setCharacterColor: (color: string) => void
+    setCharacterPosition: (key: DirectionKey) => void
   }
 } | undefined>(undefined)
 
@@ -74,15 +113,22 @@ const CharacterProvider = ({
     dispatch({ type: ACTIONS.SET_CHARACTER_COLOR, payload: { color } })
   }
 
+  const setCharacterPosition = (key: DirectionKey) => {
+    dispatch({ type: ACTIONS.SET_CHARACTER_POSITION_BY_KEY, payload: { key } })
+  }
+
   return (
-    <CharacterContext.Provider value={{
-      name: state.name,
-      color: state.color,
-      actions: {
-        setCharacterName,
-        setCharacterColor
-      }
-    }}>
+    <CharacterContext.Provider
+      value={{
+        position: state.position,
+        name: state.name,
+        color: state.color,
+        actions: {
+          setCharacterName,
+          setCharacterColor,
+          setCharacterPosition
+        }
+      }}>
       {children}
     </CharacterContext.Provider>
   )
