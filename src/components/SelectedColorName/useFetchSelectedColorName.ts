@@ -35,7 +35,15 @@ export const useFetchSelectedColorName = () => {
 
   useEffect(() => {
     if (!color) return;
-    fetchColorName(color)
+
+    const debounce = setTimeout(() => {
+      fetchColorName(color)
+    }, 300)
+
+
+    return () => {
+      clearTimeout(debounce)
+    }
   }, [color])
 
   return {

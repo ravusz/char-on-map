@@ -1,15 +1,20 @@
 import { useFetchSelectedColorName } from './useFetchSelectedColorName';
+import { useCharacterContext } from '../../contexts/CharacterContext/useCharacterContext';
+import styles from './SelectedColorName.module.css';
 
 export const SelectedColorName = () => {
-  const { loading, error, data } = useFetchSelectedColorName()
+  const { color } = useCharacterContext();
+  const { loading, error, data } = useFetchSelectedColorName();
 
-
-  if (loading) return <div>loading...</div>
-  if (error) return <div>{error}</div>
+  if (loading) return <span className={styles.loading}>Loading...</span>;
+  if (error) return <span className={styles.error}>{error}</span>;
 
   return (
-    <div>
-      {data}
-    </div>
+    <span
+      className={styles.colorName}
+      style={{ color: color || "#111827" }}
+    >
+      {data || "No color selected"}
+    </span>
   );
-}
+};

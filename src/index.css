@@ -1,0 +1,31 @@
+:root {
+  --color-border: #d1d5db;
+  --color-border-focus: #3b82f6;
+  --color-shadow-focus: rgba(59, 130, 246, 0.3);
+  --color-text: #111827;
+  --color-bg: #ffffff;
+  --color-border-hover: #9ca3af;
+  --color-text: #111827;
+  --color-text-muted: #6b7280;
+  --color-error: #dc2626;
+}
+  
+  @font-face {
+    font-family: 'Outfit';
+    src: url('./assets/fonts/Outfit/Outfit-Regular.woff2') format('woff2');
+    font-display: swap;
+    font-weight: 400;
+    font-style: normal;
+  }
+ 
+  @font-face {
+    font-family: 'Outfit';
+    src: url('./assets/fonts/Outfit/Outfit-Bold.woff2') format('woff2');
+    font-display: swap;
+    font-weight: 700;
+    font-style: normal;
+  }
+ 
+* {
+  font-family: 'Outfit', Arial;
+}

@@ -8,7 +8,7 @@ type InputFieldProps = React.ComponentProps<"input"> & {
 export const InputField = ({ id, label, ...restProps }: InputFieldProps) => {
   return (
     <div className={styles.inputField}>
-      <label htmlFor={id}>
+      <label className={styles.label} htmlFor={id}>
         {label}
       </label>
       <Input id={id} {...restProps} />
