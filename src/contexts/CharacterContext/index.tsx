@@ -1,5 +1,5 @@
 import { createContext, useReducer } from 'react'
-import { DIRECTION_KEYS } from '../../lib/constants'
+import { DIRECTION_KEYS, CHARACTER_SIZE } from '../../lib/constants'
 
 import type { DirectionKey } from '../../lib/types'
 
@@ -10,6 +10,7 @@ const ACTIONS = {
 } as const;
 
 type CharacterPosition = { x: number, y: number }
+type CharacterMoveAction = { key: DirectionKey, canvasHeight: number, canvasWidth: number }
 
 interface State {
   name: string
@@ -22,7 +23,7 @@ type CharacterReducerActions = {
 } | {
   type: typeof ACTIONS.SET_CHARACTER_COLOR, payload: { color: string }
 } | {
-  type: typeof ACTIONS.SET_CHARACTER_POSITION_BY_KEY, payload: { key: DirectionKey }
+  type: typeof ACTIONS.SET_CHARACTER_POSITION_BY_KEY, payload: CharacterMoveAction
 }
 
 const initialState: State = {
@@ -34,16 +35,16 @@ const initialState: State = {
   }
 }
 
-const getNewPosition = (key: string, position: CharacterPosition) => {
+const getNewPosition = (key: string, canvasHeight: number, canvasWidth: number, position: CharacterPosition) => {
   switch (key) {
     case DIRECTION_KEYS.ARROW_UP:
       return { ...position, y: Math.max(position.y - 5, 0) };
     case DIRECTION_KEYS.ARROW_DOWN:
-      return { ...position, y: Math.min(position.y + 5, 150) };
+      return { ...position, y: Math.min(position.y + 5, canvasHeight - CHARACTER_SIZE.height) };
     case DIRECTION_KEYS.ARROW_LEFT:
       return { ...position, x: Math.max(position.x - 5, 0) };
     case DIRECTION_KEYS.ARROW_RIGHT:
-      return { ...position, x: Math.min(position.x + 5, 350) };
+      return { ...position, x: Math.min(position.x + 5, canvasWidth - CHARACTER_SIZE.width) };
     default:
       return position;
   }
@@ -73,11 +74,11 @@ const characterReducer = (
     }
 
     case ACTIONS.SET_CHARACTER_POSITION_BY_KEY: {
-      const { key } = action.payload
+      const { key, canvasHeight, canvasWidth } = action.payload
 
       return {
         ...state,
-        position: getNewPosition(key, state.position)
+        position: getNewPosition(key, canvasHeight, canvasWidth, state.position)
       }
     }
 
@@ -90,10 +91,11 @@ const CharacterContext = createContext<{
   name: string,
   color: string,
   position: CharacterPosition,
+  isCharacterAdded: boolean
   actions: {
     setCharacterName: (value: string) => void
     setCharacterColor: (color: string) => void
-    setCharacterPosition: (key: DirectionKey) => void
+    setCharacterPosition: ({ key, canvasHeight, canvasWidth }: CharacterMoveAction) => void
   }
 } | undefined>(undefined)
 
@@ -113,8 +115,11 @@ const CharacterProvider = ({
     dispatch({ type: ACTIONS.SET_CHARACTER_COLOR, payload: { color } })
   }
 
-  const setCharacterPosition = (key: DirectionKey) => {
-    dispatch({ type: ACTIONS.SET_CHARACTER_POSITION_BY_KEY, payload: { key } })
+  const setCharacterPosition = ({ key, canvasHeight, canvasWidth }: CharacterMoveAction) => {
+    dispatch({
+      type: ACTIONS.SET_CHARACTER_POSITION_BY_KEY,
+      payload: { key, canvasHeight, canvasWidth }
+    })
   }
 
   return (
@@ -123,6 +128,7 @@ const CharacterProvider = ({
         position: state.position,
         name: state.name,
         color: state.color,
+        isCharacterAdded: !!state.name && !!state.color,
         actions: {
           setCharacterName,
           setCharacterColor,

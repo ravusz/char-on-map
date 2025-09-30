@@ -1,11 +1,15 @@
 import { useRef, useEffect, useState } from "react";
+import { useResponsiveCanvas } from './useResponsiveCanvas';
 import { useCharacterContext } from '../../contexts/CharacterContext/useCharacterContext';
-import { DIRECTION_KEYS } from '../../lib/constants';
-import type { DirectionKey } from '../../types';
+import { DIRECTION_KEYS, CHARACTER_SIZE } from '../../lib/constants';
+import type { DirectionKey } from '../../lib/types';
 
 export const useDrawCharacter = () => {
   const { name, color, position, actions: { setCharacterPosition } } = useCharacterContext();
   const ref = useRef<HTMLCanvasElement>(null);
+  useResponsiveCanvas(ref)
+
+
   const [step, setStep] = useState(0);
 
   const drawCharacter = (ctx: CanvasRenderingContext2D, x: number, y: number, color: string, step: number) => {
@@ -34,11 +38,24 @@ export const useDrawCharacter = () => {
     // legs
     ctx.beginPath();
     ctx.moveTo(x + 25, y + 40);
-    ctx.lineTo(x + 10, y + 55 + (step === 0 ? 0 : 5));
+    ctx.lineTo(x + 10, y + CHARACTER_SIZE.width + (step === 0 ? 0 : 5));
     ctx.moveTo(x + 25, y + 40);
-    ctx.lineTo(x + 40, y + 55 + (step === 0 ? 0 : -5));
+    ctx.lineTo(x + 40, y + CHARACTER_SIZE.width + (step === 0 ? 0 : -5));
     ctx.stroke();
   };
+
+
+  const drawCharacterName = (ctx: CanvasRenderingContext2D, x: number, y: number, color: string, name: string) => {
+    ctx.fillStyle = color;
+    ctx.font = "24px Outfit";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "bottom";
+
+    const nameX = x + 25;
+    const nameY = y - 5;
+    ctx.fillText(name, nameX, nameY);
+  };
+
 
   useEffect(() => {
     const canvas = ref.current;
@@ -48,30 +65,29 @@ export const useDrawCharacter = () => {
 
     let animationFrameId: number;
 
-    const render = () => {
+    const draw = () => {
       context.clearRect(0, 0, canvas.width, canvas.height);
 
-      context.fillStyle = color;
-      context.font = "12px sans-serif";
-      context.fillText(name, position.x + 10, position.y);
-
+      drawCharacterName(context, position.x, position.y, color, name)
       drawCharacter(context, position.x, position.y, color, step);
 
-      animationFrameId = requestAnimationFrame(render);
+      animationFrameId = requestAnimationFrame(draw);
     };
 
-    render();
+    draw();
     return () => cancelAnimationFrame(animationFrameId);
   }, [name, color, position.x, position.y, step]);
 
   const handleNavigation = (e: React.KeyboardEvent<HTMLCanvasElement>) => {
-    if (
-      e.key === DIRECTION_KEYS.ARROW_UP ||
-      e.key === DIRECTION_KEYS.ARROW_DOWN ||
-      e.key === DIRECTION_KEYS.ARROW_LEFT ||
-      e.key === DIRECTION_KEYS.ARROW_RIGHT
-    ) {
-      setCharacterPosition(e.key as DirectionKey);
+    const canvas = ref.current;
+    if (!canvas) return;
+
+    if (Object.values(DIRECTION_KEYS).includes(e.key as DirectionKey)) {
+      setCharacterPosition({
+        key: e.key as DirectionKey,
+        canvasHeight: canvas.height,
+        canvasWidth: canvas.width,
+      });
       setStep(prev => prev === 0 ? 1 : 0);
     }
   };

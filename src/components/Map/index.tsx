@@ -1,17 +1,9 @@
-import { useDrawCharacter } from "./useDrawCharacter";
-import styles from "./Map.module.css";
+import { EmptyState } from "./EmptyState";
+import { MapCanvas } from "./MapCanvas";
+import { useCharacterContext } from '../../contexts/CharacterContext/useCharacterContext';
 
 export const Map = () => {
-  const { ref, handleNavigation } = useDrawCharacter()
+  const { isCharacterAdded } = useCharacterContext();
 
-  return (
-    <canvas
-      ref={ref}
-      tabIndex={0}
-      onKeyDown={handleNavigation}
-      width={500}
-      height={500}
-      className={styles.map}
-    />
-  );
+  return isCharacterAdded ? <MapCanvas /> : <EmptyState />
 }
