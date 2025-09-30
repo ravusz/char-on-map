@@ -16,17 +16,14 @@ export const AddCharacterForm = () => {
         value={name}
         onChange={({ target }) => setCharacterName(target.value)}
       />
-      <div className={styles.colorField}>
-        <InputField
-          id="character-color"
-          label="Select character color"
-          type='color'
-          value={color}
-          onChange={({ target }) => setCharacterColor(target.value)}
-        />
-        <SelectedColorName />
-      </div>
-
+      <InputField
+        id="character-color"
+        label="Select character color"
+        type='color'
+        value={color}
+        onChange={({ target }) => setCharacterColor(target.value)}
+      />
+      <SelectedColorName />
     </form>
   );
 }

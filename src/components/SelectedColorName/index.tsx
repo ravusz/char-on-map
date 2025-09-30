@@ -14,7 +14,7 @@ export const SelectedColorName = () => {
       className={styles.colorName}
       style={{ color: color || "#111827" }}
     >
-      {data || "No color selected"}
+      Selected value: {data || "No color selected"}
     </span>
   );
 };

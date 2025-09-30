@@ -9,7 +9,6 @@ export const useDrawCharacter = () => {
   const ref = useRef<HTMLCanvasElement>(null);
   useResponsiveCanvas(ref)
 
-
   const [step, setStep] = useState(0);
 
   const drawCharacter = (ctx: CanvasRenderingContext2D, x: number, y: number, color: string, step: number) => {
