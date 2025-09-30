@@ -13,7 +13,7 @@ export const useDrawCharacter = () => {
 
   const drawCharacter = (ctx: CanvasRenderingContext2D, x: number, y: number, color: string, step: number) => {
     ctx.strokeStyle = color;
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 4;
 
     // head
     ctx.beginPath();
@@ -64,11 +64,18 @@ export const useDrawCharacter = () => {
 
     let animationFrameId: number;
 
+
+
     const draw = () => {
       context.clearRect(0, 0, canvas.width, canvas.height);
 
+      const backgroundImage = new Image();
+      backgroundImage.src = "/map.png";
+      context.drawImage(backgroundImage, 0, 0, canvas.width, canvas.height);
+
       drawCharacterName(context, position.x, position.y, color, name)
       drawCharacter(context, position.x, position.y, color, step);
+
 
       animationFrameId = requestAnimationFrame(draw);
     };
